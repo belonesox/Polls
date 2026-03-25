@@ -1,0 +1,55 @@
+{
+  "name": "Polls",
+  "version": "2.0.0",
+  "author": [
+    "Stas Fomin",
+    "Vitaliy Filippov"
+  ],
+  "url": "https://www.mediawiki.org/wiki/Extension:Polls",
+  "descriptionmsg": "polls-desc",
+  "license-name": "GPL-2.0-or-later",
+  "type": "parserhook",
+  "requires": {
+    "MediaWiki": ">= 1.44.0"
+  },
+  "MessagesDirs": {
+    "Polls": [
+      "i18n"
+    ]
+  },
+  "AutoloadNamespaces": {
+    "MediaWiki\\Extension\\Polls\\": "includes/"
+  },
+  "Hooks": {
+    "ParserFirstCallInit": "MediaWiki\\Extension\\Polls\\Hooks::onParserFirstCallInit",
+    "LoadExtensionSchemaUpdates": "MediaWiki\\Extension\\Polls\\Hooks::onLoadExtensionSchemaUpdates"
+  },
+  "SpecialPages": {
+    "Polls": "MediaWiki\\Extension\\Polls\\SpecialPolls"
+  },
+  "SpecialPageGroups": {
+    "Polls": "other"
+  },
+  "AvailableRights": [
+    "viewpolls"
+  ],
+  "GroupPermissions": {
+    "sysop": {
+      "viewpolls": true
+    },
+    "bureaucrat": {
+      "viewpolls": true
+    }
+  },
+  "ResourceFileModulePaths": {
+        "localBasePath": ""
+  },
+  "ResourceModules": {
+    "ext.polls.styles": {
+      "styles": [
+        "resources/ext.polls.styles.css"
+      ]
+    }
+  },
+  "manifest_version": 2
+}
